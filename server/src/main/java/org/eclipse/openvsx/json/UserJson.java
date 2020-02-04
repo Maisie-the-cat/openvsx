@@ -28,6 +28,12 @@ public class UserJson {
 
     public String loginName;
 
+    public String tokensUrl;
+
+    public String createTokenUrl;
+
+    public String deleteTokenUrl;
+
     @Nullable
     public String fullName;
 
