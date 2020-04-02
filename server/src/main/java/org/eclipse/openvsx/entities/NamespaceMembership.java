@@ -28,14 +28,14 @@ public class NamespaceMembership {
 
     @ManyToOne
     @JoinColumn(name = "namespace")
-    private Namespace namespace;
+    Namespace namespace;
 
     @ManyToOne
     @JoinColumn(name = "user_data")
-    private UserData user;
+    UserData user;
 
     @Column(length = 32)
-    private String role;
+    String role;
 
 
     public long getId() {
