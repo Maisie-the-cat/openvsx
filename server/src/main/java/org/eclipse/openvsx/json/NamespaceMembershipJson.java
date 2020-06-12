@@ -21,8 +21,4 @@ public class NamespaceMembershipJson {
 
     public UserJson user;
 
-    public String removeMembershipUrl;
-
-    public String setMembershipRoleUrl;
-
 }
