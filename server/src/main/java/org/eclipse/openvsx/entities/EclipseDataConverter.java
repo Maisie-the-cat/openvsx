@@ -20,6 +20,11 @@ public class EclipseDataConverter implements AttributeConverter<EclipseData, Str
 
     private final ObjectMapper objectMapper = new ObjectMapper();
 
+    public EclipseDataConverter() {
+        objectMapper.registerModule(new com.fasterxml.jackson.datatype.jsr310.JavaTimeModule());
+    }
+
+
     @Override
     public String convertToDatabaseColumn(EclipseData data) {
         if (data == null)
