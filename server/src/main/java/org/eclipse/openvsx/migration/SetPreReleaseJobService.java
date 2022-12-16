@@ -10,9 +10,9 @@
 package org.eclipse.openvsx.migration;
 
 import org.eclipse.openvsx.ExtensionProcessor;
+import org.eclipse.openvsx.entities.Extension;
 import org.eclipse.openvsx.entities.ExtensionVersion;
 import org.eclipse.openvsx.entities.FileResource;
-import org.eclipse.openvsx.entities.SetPreReleaseMigrationItem;
 import org.eclipse.openvsx.repositories.RepositoryService;
 import org.eclipse.openvsx.storage.AzureBlobStorageService;
 import org.eclipse.openvsx.storage.GoogleCloudStorageService;
@@ -52,9 +52,8 @@ public class SetPreReleaseJobService {
     GoogleCloudStorageService googleStorage;
 
     @Transactional
-    public List<ExtensionVersion> getExtensionVersions(SetPreReleaseJobRequest jobRequest, Logger logger) {
-        var item = entityManager.find(SetPreReleaseMigrationItem.class, jobRequest.getItemId());
-        var extension = item.getExtension();
+    public List<ExtensionVersion> getExtensionVersions(MigrationJobRequest jobRequest, Logger logger) {
+        var extension = entityManager.find(Extension.class, jobRequest.getEntityId());
         logger.info("Setting pre-release for: {}.{}", extension.getNamespace().getName(), extension.getName());
         return extension.getVersions();
     }
